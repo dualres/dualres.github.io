@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.120 --> 00:00:04.013
+How does DualRes turn vibration data into a fault prediction?
+
+2
+00:00:05.050 --> 00:00:09.215
+First, it centres and normalises about half a second of vibration data.
+
+3
+00:00:10.000 --> 00:00:12.956
+Short windows reveal sudden changes in the signal.
+
+4
+00:00:13.820 --> 00:00:17.237
+Longer windows separate frequencies that are close together.
+
+5
+00:00:17.560 --> 00:00:20.656
+DualRes pairs windows that share the same centre.
+
+6
+00:00:21.250 --> 00:00:24.942
+Each view contributes thirty-two features to a single vector.
+
+7
+00:00:25.090 --> 00:00:27.869
+These vectors enter the memory in time order.
+
+8
+00:00:29.050 --> 00:00:32.343
+Each channel has eight oscillators. Watch one of them.
+
+9
+00:00:32.530 --> 00:00:35.366
+The model learns how far to rotate the state.
+
+10
+00:00:35.660 --> 00:00:38.182
+The current input controls how much stays.
+
+11
+00:00:38.780 --> 00:00:42.188
+The less the model keeps, the more weight it gives the new input.
+
+12
+00:00:42.540 --> 00:00:45.825
+DualRes reads the updated states and applies a gate.
+
+13
+00:00:46.180 --> 00:00:49.114
+It adds the result to the original feature vector.
+
+14
+00:00:50.050 --> 00:00:53.496
+Next, it averages each channel across all the time steps.
+
+15
+00:00:54.210 --> 00:00:56.924
+That leaves sixty-four values for the whole clip.
+
+16
+00:00:57.520 --> 00:01:00.782
+A linear classifier scores eight gearbox conditions.
+
+17
+00:01:01.030 --> 00:01:04.576
+It averages clip probabilities to classify the recording.
+
+18
+00:01:04.990 --> 00:01:09.600
+Two time scales and one oscillatory memory turn vibration into a prediction.
+
+19
+00:01:10.080 --> 00:01:14.709
+The gearbox test compared twelve methods with about twelve labelled seconds per class.
+
+20
+00:01:16.350 --> 00:01:19.546
+With half the training data, DualRes still ranked first.
+
+21
+00:01:20.600 --> 00:01:24.729
+It led the next best method by twelve point zero six percentage points.
